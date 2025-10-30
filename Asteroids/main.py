@@ -63,7 +63,13 @@ def main():
                 print("Game Over!")
                 event = pygame.event.Event(pygame.QUIT)
                 pygame.event.post(event)
-
+        #collison detection between shots and asteroids
+        for shot in shots:
+            for asteroid in asteroids:
+                if shot.collide(asteroid):
+                    shot.kill()
+                    asteroid.split()
+        
 
         for thing in drawable:
             thing.draw(screen)
