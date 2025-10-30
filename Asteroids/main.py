@@ -7,6 +7,7 @@ from player import Player
 from circleshape import CircleShape
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 #set the game clock (fps)
 pygame.time.Clock()
@@ -27,7 +28,9 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
+    #player sprite group
     Player.containers = (updatable, drawable)
 
     #create the player and draw it
@@ -38,6 +41,9 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable,)
     asteroid_field = AsteroidField()
+
+    #shots group
+    Shot.containers = (shots, updatable, drawable)
 
 
     while True:
@@ -50,6 +56,15 @@ def main():
 
         #adding player turning
         updatable.update(dt)
+
+        #detect collisions between player and asteroids
+        for asteroid in asteroids:
+            if player.collide(asteroid):
+                print("Game Over!")
+                event = pygame.event.Event(pygame.QUIT)
+                pygame.event.post(event)
+
+
         for thing in drawable:
             thing.draw(screen)
 
