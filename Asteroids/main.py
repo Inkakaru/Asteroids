@@ -5,6 +5,8 @@ import pygame
 from constants import *
 from player import Player
 from circleshape import CircleShape
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 #set the game clock (fps)
 pygame.time.Clock()
@@ -21,9 +23,22 @@ def main():
 
     dt = 0  # Delta time in seconds.
 
+    #Ch2. L8 Step 1: Create sprite groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     #create the player and draw it
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     player.draw(screen)
+
+    #create asteroids group
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable,)
+    asteroid_field = AsteroidField()
+
 
     while True:
         for event in pygame.event.get():
@@ -34,8 +49,9 @@ def main():
         screen.fill((0,0,0,255))  # Fill the screen with black
 
         #adding player turning
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+        for thing in drawable:
+            thing.draw(screen)
 
 
 
