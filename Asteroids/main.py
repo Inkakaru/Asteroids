@@ -68,10 +68,6 @@ def main():
         for thing in drawable:
             thing.draw(screen)
 
-
-
-
-
         pygame.display.flip()
         dt_milliseconds = pygame.time.Clock().tick(60)  # Cap the frame rate at 60 FPS.
         dt = dt_milliseconds / 1000.0  # Delta time in seconds.

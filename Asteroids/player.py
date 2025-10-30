@@ -4,13 +4,12 @@ import pygame
 from shot import Shot
 
 class Player(CircleShape):
-    # Player.containers = (updatable, drawable)
-
     def __init__(self, x, y):
         super().__init__(x,y, PLAYER_RADIUS)
         self.rotation = 0
         self.x = x
         self.y = y  
+        self.PLAYER_SHOOT_COOLDOWN = 0.0
 	
     # in the player class
     def triangle(self):
@@ -41,8 +40,12 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
-        if keys[pygame.K_SPACE]:
-            self.shoot()
+        if self.PLAYER_SHOOT_COOLDOWN <= 0:
+            if keys[pygame.K_SPACE]:
+                self.shoot()
+                self.PLAYER_SHOOT_COOLDOWN = 0.3
+        else:
+            self.PLAYER_SHOOT_COOLDOWN -= dt
     
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
